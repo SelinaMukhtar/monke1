@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monke Logo Final</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .main-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Уменьшаем зазор между буквами и спиралью */
+            gap: -5px; 
+        }
+
+        .letter {
+            font-size: 90px;
+            font-weight: 300;
+            letter-spacing: -2px;
+            opacity: 0;
+            animation: fadeInLetters 1s ease forwards;
+            animation-delay: 3.5s;
+        }
+
+        @keyframes fadeInLetters {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .spiral-box {
+            width: 220px; /* Размер спирали подогнан под буквы */
+            transform: scale(2);
+            animation: settleSpiral 3.5s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes settleSpiral {
+            0% { transform: scale(3); opacity: 0; }
+            40% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        svg {
+            width: 100%;
+            height: auto;
+        }
+
+        .base-line {
+            fill: none;
+            stroke: #444; /* Твой серый цвет */
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-dasharray: 2500;
+            stroke-dashoffset: 2500;
+            animation: drawSpiral 3s ease-out forwards;
+        }
+
+        @keyframes drawSpiral {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .energy-glow {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 6;
+            filter: blur(1px) drop-shadow(0 0 10px #fff);
+            stroke-dasharray: 150, 2350;
+            animation: runInfinity 3s linear infinite;
+            animation-delay: 3s;
+            opacity: 0;
+        }
+
+        @keyframes runInfinity {
+            0% { stroke-dashoffset: 2500; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        /* ПОДПИСЬ В ОДНУ СТРОКУ */
+        .signature-line {
+            margin-top: 20px;
+            letter-spacing: 10px;
+            font-size: 16px;
+            color: #777;
+            text-transform: uppercase;
+            white-space: nowrap; /* Запрет переноса */
+            opacity: 0;
+            animation: fadeInSig 1.5s ease forwards;
+            animation-delay: 4.5s;
+        }
+
+        @keyframes fadeInSig {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <div class="main-logo">
+            <div class="letter" style="margin-right: -15px;">M</div>
+            
+            <div class="spiral-box">
+                <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                    <path id="spiralPath" d="M400,200 C480,100 580,100 640,200 C700,300 600,380 520,320 C460,280 480,220 520,220 C560,220 600,280 520,340 M400,200 C320,300 220,300 160,200 C100,100 200,20 280,80 C340,120 320,180 280,180 C240,180 200,120 280,60" />
+                    
+                    <use href="#spiralPath" class="base-line" />
+                    <use href="#spiralPath" class="energy-glow" />
+                </svg>
+            </div>
+
+            <div class="letter" style="margin-left: -15px;">NKE</div>
+        </div>
+
+        <div class="signature-line">BY GULJANAT</div>
+    </div>
+
+</body>
+</html>
